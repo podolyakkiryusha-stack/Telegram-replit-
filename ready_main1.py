@@ -36,8 +36,8 @@ from telegram.ext import (
 )
 
 # ================== Settings ==================
-TOKEN = "8414030524:AAEAuRaEi6V-xh2xSy5Y1u8X_e7dNebhW1I"  # <-- оставь свой токен
-ADMIN_IDS = [348516917, 343772891]  # <-- при необходимости измени
+TOKEN = "8414030524:AAEAuRaEi6V-xh2xSy5Y1u8X_e7dNebhW1I"  # <-- Change to your real token!
+ADMIN_IDS = [348516917, 343772891]  # <-- Change if you wish
 DB_FILE = "bot_data.sqlite3"
 SYNONYMS_FILE = "drug_synonyms.json"
 OPENFDA_BASE = "https://api.fda.gov/drug/label.json"
@@ -66,11 +66,11 @@ def init_db():
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         chat_id INTEGER NOT NULL,
         drug TEXT NOT NULL,
-        time_str TEXT,               -- "HH:MM" optional (for interval may be used to align)
-        freq_type TEXT NOT NULL,     -- "daily" or "interval"
-        interval_hours INTEGER,      -- for interval (e.g., 8,12,24)
-        start_at TEXT,               -- ISO date when reminder starts
-        end_at TEXT,                 -- ISO date when reminder ends (nullable)
+        time_str TEXT,
+        freq_type TEXT NOT NULL,
+        interval_hours INTEGER,
+        start_at TEXT,
+        end_at TEXT,
         created_at TEXT NOT NULL
     )
     """)
